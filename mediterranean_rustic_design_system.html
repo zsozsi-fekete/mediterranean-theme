@@ -1,0 +1,354 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .ds { padding: 2rem 1.5rem; color: var(--color-text-primary); }
+  .section-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin: 2.5rem 0 1rem;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    padding-bottom: 6px;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  /* PALETTE */
+  .palette { display: flex; flex-wrap: wrap; gap: 10px; }
+  .swatch-group { display: flex; flex-direction: column; gap: 4px; width: 80px; }
+  .swatch { height: 44px; border-radius: 8px; border: 0.5px solid rgba(0,0,0,0.06); }
+  .swatch-label { font-size: 10px; color: var(--color-text-secondary); }
+  .swatch-hex { font-size: 9px; color: var(--color-text-tertiary); font-family: var(--font-mono); }
+
+  /* TYPOGRAPHY */
+  .type-row { margin-bottom: 1.25rem; }
+  .type-meta { font-size: 10px; color: var(--color-text-tertiary); font-family: var(--font-mono); margin-bottom: 3px; }
+  .t-display { font-size: 32px; font-weight: 300; letter-spacing: -0.01em; line-height: 1.15; font-family: 'Cormorant Garamond', Georgia, serif; }
+  .t-heading { font-size: 20px; font-weight: 400; letter-spacing: 0.02em; font-family: 'Cormorant Garamond', Georgia, serif; }
+  .t-subheading { font-size: 13px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-secondary); }
+  .t-body { font-size: 15px; font-weight: 400; line-height: 1.7; color: var(--color-text-secondary); }
+  .t-caption { font-size: 11px; font-weight: 400; letter-spacing: 0.08em; color: var(--color-text-tertiary); }
+  .t-price { font-size: 18px; font-weight: 300; letter-spacing: 0.04em; font-family: 'Cormorant Garamond', Georgia, serif; }
+
+  /* SPACING */
+  .spacing-grid { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .sp-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .sp-box { background: #C4A882; opacity: 0.5; border-radius: 2px; }
+  .sp-label { font-size: 10px; font-family: var(--font-mono); color: var(--color-text-tertiary); }
+
+  /* BORDER RADIUS */
+  .radius-grid { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .r-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .r-box { width: 56px; height: 40px; border: 1.5px solid #A08060; }
+  .r-label { font-size: 10px; font-family: var(--font-mono); color: var(--color-text-tertiary); }
+
+  /* COMPONENTS */
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .comp-card {
+    background: #F7F3EE;
+    border: 0.5px solid #D9CFC3;
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .comp-card-dark {
+    background: #3B3228;
+    border: 0.5px solid #5C4E3F;
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .comp-label { font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; }
+  .btn-primary {
+    background: #6B4E2A;
+    color: #F7F3EE;
+    border: none;
+    border-radius: 3px;
+    padding: 10px 20px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    width: 100%;
+  }
+  .btn-outline {
+    background: transparent;
+    color: #6B4E2A;
+    border: 1px solid #6B4E2A;
+    border-radius: 3px;
+    padding: 10px 20px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    width: 100%;
+  }
+  .badge {
+    display: inline-block;
+    background: #E8D9C4;
+    color: #6B4E2A;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .badge-teal {
+    background: #C8E3D8;
+    color: #2A5E4A;
+  }
+  .input-demo {
+    background: transparent;
+    border: 0.5px solid #BFB0A0;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: #4A3928;
+    font-family: var(--font-sans);
+    width: 100%;
+    outline: none;
+  }
+  .divider { height: 0.5px; background: #D9CFC3; width: 100%; }
+
+  /* ICON STYLES */
+  .icon-demo { display: flex; gap: 16px; align-items: center; }
+  .icon-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .icon-item i { font-size: 22px; color: #6B4E2A; }
+  .icon-item span { font-size: 9px; color: var(--color-text-tertiary); font-family: var(--font-mono); }
+
+  /* MOTION */
+  .motion-row { display: flex; flex-direction: column; gap: 8px; }
+  .motion-item { display: flex; align-items: center; gap: 12px; }
+  .motion-key { font-size: 11px; font-family: var(--font-mono); color: var(--color-text-secondary); min-width: 120px; }
+  .motion-val { font-size: 11px; color: var(--color-text-tertiary); }
+  .motion-bar { height: 4px; background: #C4A882; border-radius: 2px; }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+
+<div class="ds">
+
+  <div class="section-title">Color Palette</div>
+  <div class="palette">
+    <div class="swatch-group">
+      <div class="swatch" style="background:#F7F3EE;"></div>
+      <div class="swatch-label">Linen</div>
+      <div class="swatch-hex">#F7F3EE</div>
+    </div>
+    <div class="swatch-group">
+      <div class="swatch" style="background:#EDE5D8;"></div>
+      <div class="swatch-label">Stone Light</div>
+      <div class="swatch-hex">#EDE5D8</div>
+    </div>
+    <div class="swatch-group">
+      <div class="swatch" style="background:#D9CFC3;"></div>
+      <div class="swatch-label">Stone Mid</div>
+      <div class="swatch-hex">#D9CFC3</div>
+    </div>
+    <div class="swatch-group">
+      <div class="swatch" style="background:#C4A882;"></div>
+      <div class="swatch-label">Sand</div>
+      <div class="swatch-hex">#C4A882</div>
+    </div>
+    <div class="swatch-group">
+      <div class="swatch" style="background:#A08060;"></div>
+      <div class="swatch-label">Clay</div>
+      <div class="swatch-hex">#A08060</div>
+    </div>
+    <div class="swatch-group">
+      <div class="swatch" style="background:#6B4E2A;"></div>
+      <div class="swatch-label">Bark</div>
+      <div class="swatch-hex">#6B4E2A</div>
+    </div>
+    <div class="swatch-group">
+      <div class="swatch" style="background:#3B3228;"></div>
+      <div class="swatch-label">Deep Earth</div>
+      <div class="swatch-hex">#3B3228</div>
+    </div>
+    <div class="swatch-group">
+      <div class="swatch" style="background:#4A8A72;"></div>
+      <div class="swatch-label">Agave</div>
+      <div class="swatch-hex">#4A8A72</div>
+    </div>
+    <div class="swatch-group">
+      <div class="swatch" style="background:#3D7A6B; opacity: 0.65; border: 1.5px solid #3D7A6B;"></div>
+      <div class="swatch-label">Patina</div>
+      <div class="swatch-hex">#3D7A6B</div>
+    </div>
+    <div class="swatch-group">
+      <div class="swatch" style="background:#C4B86A;"></div>
+      <div class="swatch-label">Citrus</div>
+      <div class="swatch-hex">#C4B86A</div>
+    </div>
+    <div class="swatch-group">
+      <div class="swatch" style="background:#E8782A;"></div>
+      <div class="swatch-label">Terra</div>
+      <div class="swatch-hex">#E8782A</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 1.5rem; padding: 1rem; background: #F7F3EE; border-radius: 8px; border: 0.5px solid #D9CFC3;">
+    <div style="font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px;">Semantic Roles</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; font-size: 11px;">
+      <div style="display:flex; gap:8px; align-items:center;"><span style="width:12px;height:12px;border-radius:50%;background:#F7F3EE;border:1px solid #C4A882;flex-shrink:0;"></span><span style="color:var(--color-text-secondary);">Background primary</span></div>
+      <div style="display:flex; gap:8px; align-items:center;"><span style="width:12px;height:12px;border-radius:50%;background:#6B4E2A;flex-shrink:0;"></span><span style="color:var(--color-text-secondary);">CTA / Buttons</span></div>
+      <div style="display:flex; gap:8px; align-items:center;"><span style="width:12px;height:12px;border-radius:50%;background:#4A8A72;flex-shrink:0;"></span><span style="color:var(--color-text-secondary);">Accent / Icons</span></div>
+      <div style="display:flex; gap:8px; align-items:center;"><span style="width:12px;height:12px;border-radius:50%;background:#3B3228;flex-shrink:0;"></span><span style="color:var(--color-text-secondary);">Text primary</span></div>
+      <div style="display:flex; gap:8px; align-items:center;"><span style="width:12px;height:12px;border-radius:50%;background:#A08060;flex-shrink:0;"></span><span style="color:var(--color-text-secondary);">Text secondary</span></div>
+      <div style="display:flex; gap:8px; align-items:center;"><span style="width:12px;height:12px;border-radius:50%;background:#D9CFC3;flex-shrink:0;"></span><span style="color:var(--color-text-secondary);">Borders / Dividers</span></div>
+      <div style="display:flex; gap:8px; align-items:center;"><span style="width:12px;height:12px;border-radius:50%;background:#C4B86A;flex-shrink:0;"></span><span style="color:var(--color-text-secondary);">Highlight / Sale</span></div>
+      <div style="display:flex; gap:8px; align-items:center;"><span style="width:12px;height:12px;border-radius:50%;background:#E8782A;flex-shrink:0;"></span><span style="color:var(--color-text-secondary);">Urgent / Promo</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">Typography</div>
+  <div class="type-row">
+    <div class="type-meta">display / hero — Cormorant Garamond 300, tracking -0.01em</div>
+    <div class="t-display">Handcrafted with time</div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta">heading — Cormorant Garamond 400, tracking +0.02em</div>
+    <div class="t-heading">Mediterranean Collection</div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta">subheading / label — system sans 400, tracking +0.14em, uppercase</div>
+    <div class="t-subheading">New Arrivals</div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta">body — system sans 400, 15px, line-height 1.7</div>
+    <div class="t-body">A sanctuary of texture and light, where aged stone meets natural linen.</div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta">caption / meta — system sans 400, 11px, tracking +0.08em</div>
+    <div class="t-caption">Free delivery over €80 · Handmade in Puglia</div>
+  </div>
+  <div class="type-row">
+    <div class="type-meta">price — Cormorant Garamond 300, tracking +0.04em</div>
+    <div class="t-price">€ 189.00</div>
+  </div>
+
+  <div style="margin-top: 1rem; padding: 1rem; background: #F7F3EE; border: 0.5px solid #D9CFC3; border-radius: 8px;">
+    <div style="font-size: 10px; color: var(--color-text-tertiary); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;">Font stack</div>
+    <div style="font-size: 11px; font-family: var(--font-mono); color: var(--color-text-secondary); line-height: 1.9;">
+      Headings: 'Cormorant Garamond', Georgia, serif<br>
+      Body: system-ui, -apple-system, 'Segoe UI', sans-serif<br>
+      Code / Meta: var(--font-mono)
+    </div>
+  </div>
+
+  <div class="section-title">Spacing Scale</div>
+  <div class="spacing-grid">
+    <div class="sp-item"><div class="sp-box" style="width:4px; height:4px;"></div><div class="sp-label">4px</div></div>
+    <div class="sp-item"><div class="sp-box" style="width:8px; height:8px;"></div><div class="sp-label">8px</div></div>
+    <div class="sp-item"><div class="sp-box" style="width:12px; height:12px;"></div><div class="sp-label">12px</div></div>
+    <div class="sp-item"><div class="sp-box" style="width:16px; height:16px;"></div><div class="sp-label">16px</div></div>
+    <div class="sp-item"><div class="sp-box" style="width:24px; height:24px;"></div><div class="sp-label">24px</div></div>
+    <div class="sp-item"><div class="sp-box" style="width:32px; height:32px;"></div><div class="sp-label">32px</div></div>
+    <div class="sp-item"><div class="sp-box" style="width:48px; height:48px;"></div><div class="sp-label">48px</div></div>
+    <div class="sp-item"><div class="sp-box" style="width:64px; height:64px;"></div><div class="sp-label">64px</div></div>
+    <div class="sp-item"><div class="sp-box" style="width:96px; height:96px;"></div><div class="sp-label">96px</div></div>
+  </div>
+  <div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #F7F3EE; border: 0.5px solid #D9CFC3; border-radius: 8px;">
+    <div style="font-size: 11px; font-family: var(--font-mono); color: var(--color-text-secondary); line-height: 2;">
+      --space-xs: 4px &nbsp;|&nbsp; --space-sm: 8px &nbsp;|&nbsp; --space-md: 16px &nbsp;|&nbsp; --space-lg: 24px<br>
+      --space-xl: 32px &nbsp;|&nbsp; --space-2xl: 48px &nbsp;|&nbsp; --space-3xl: 64px &nbsp;|&nbsp; --space-4xl: 96px<br>
+      Section padding: 80–120px top/bottom &nbsp;|&nbsp; Container max-width: 1280px<br>
+      Card padding: 24px &nbsp;|&nbsp; Grid gap (products): 24px &nbsp;|&nbsp; Grid gap (tight): 12px
+    </div>
+  </div>
+
+  <div class="section-title">Border Radius</div>
+  <div class="radius-grid">
+    <div class="r-item"><div class="r-box" style="border-radius: 0px;"></div><div class="r-label">0px — buttons</div></div>
+    <div class="r-item"><div class="r-box" style="border-radius: 3px;"></div><div class="r-label">3px — inputs</div></div>
+    <div class="r-item"><div class="r-box" style="border-radius: 6px;"></div><div class="r-label">6px — badges</div></div>
+    <div class="r-item"><div class="r-box" style="border-radius: 10px;"></div><div class="r-label">10px — cards</div></div>
+    <div class="r-item"><div class="r-box" style="border-radius: 16px;"></div><div class="r-label">16px — modals</div></div>
+    <div class="r-item"><div class="r-box" style="border-radius: 999px; width: 56px; height: 28px;"></div><div class="r-label">999px — pills</div></div>
+  </div>
+  <div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #F7F3EE; border: 0.5px solid #D9CFC3; border-radius: 8px; font-size: 11px; font-family: var(--font-mono); color: var(--color-text-secondary); line-height: 2;">
+    CTA buttons: 0px (sharp = artisan feel) &nbsp;|&nbsp; Secondary buttons: 3px<br>
+    Form inputs: 3px &nbsp;|&nbsp; Product cards: 10px &nbsp;|&nbsp; Image thumbnails: 6px<br>
+    Modals / drawers: 16px top corners &nbsp;|&nbsp; Notification pills: 999px
+  </div>
+
+  <div class="section-title">Component Samples</div>
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="comp-label">Primary CTA</div>
+      <button class="btn-primary">Add to Cart</button>
+      <button class="btn-outline">View Details</button>
+    </div>
+    <div class="comp-card">
+      <div class="comp-label">Badges</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <span class="badge">New</span>
+        <span class="badge badge-teal">In Stock</span>
+        <span class="badge" style="background:#F0E8DA;color:#6B4E2A;">Limited</span>
+        <span class="badge" style="background:#E8782A;color:#FFF3EC;">Sale</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-label">Input</div>
+      <input class="input-demo" placeholder="Search the collection…" />
+      <input class="input-demo" placeholder="your@email.com" style="margin-top:6px;" />
+    </div>
+    <div class="comp-card" style="background:#EDE5D8;">
+      <div class="comp-label">Product Card</div>
+      <div style="background:#D9CFC3; border-radius:6px; height:64px; display:flex; align-items:center; justify-content:center;">
+        <i class="ti ti-photo" style="font-size:24px; color:#A08060;" aria-hidden="true"></i>
+      </div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:15px; color:#3B3228;">Terracotta Vessel</div>
+      <div style="font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#A08060;">Ceramics</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:300; color:#6B4E2A;">€ 79.00</div>
+    </div>
+  </div>
+
+  <div class="section-title">Elevation & Borders</div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+    <div style="padding: 16px 20px; border-radius: 10px; background:#F7F3EE; border: 0.5px solid #D9CFC3; font-size:11px; color:var(--color-text-secondary);">Flat card · 0.5px border</div>
+    <div style="padding: 16px 20px; border-radius: 10px; background:#F7F3EE; border: 1px solid #C4A882; font-size:11px; color:var(--color-text-secondary);">Hover · 1px sand border</div>
+    <div style="padding: 16px 20px; border-radius: 10px; background:#F7F3EE; border: 1.5px solid #6B4E2A; font-size:11px; color:var(--color-text-secondary);">Selected · 1.5px bark</div>
+    <div style="padding: 16px 20px; border-radius: 10px; background:#EDE5D8; border: 0.5px solid #D9CFC3; font-size:11px; color:var(--color-text-secondary);">Tinted surface</div>
+  </div>
+  <div style="margin-top:12px; padding: 0.75rem 1rem; background:#F7F3EE; border: 0.5px solid #D9CFC3; border-radius: 8px; font-size: 11px; font-family: var(--font-mono); color: var(--color-text-secondary); line-height: 2;">
+    No box-shadows — use border weight + tint to convey depth<br>
+    Image hover: scale(1.03) with overflow: hidden on parent, transition 400ms ease<br>
+    Button hover: background darkens 10% + opacity: 0.92
+  </div>
+
+  <div class="section-title">Motion & Transitions</div>
+  <div class="motion-row">
+    <div class="motion-item"><span class="motion-key">default</span><div class="motion-bar" style="width:80px;"></div><span class="motion-val">200ms ease</span></div>
+    <div class="motion-item"><span class="motion-key">image hover</span><div class="motion-bar" style="width:130px;"></div><span class="motion-val">400ms ease</span></div>
+    <div class="motion-item"><span class="motion-key">page fade-in</span><div class="motion-bar" style="width:100px;"></div><span class="motion-val">300ms ease-in-out</span></div>
+    <div class="motion-item"><span class="motion-key">drawer / modal</span><div class="motion-bar" style="width:150px;"></div><span class="motion-val">480ms cubic-bezier(0.16, 1, 0.3, 1)</span></div>
+    <div class="motion-item"><span class="motion-key">easing default</span><div class="motion-bar" style="width:60px; background:#4A8A72;"></div><span class="motion-val">ease — no bounces, organic feel</span></div>
+  </div>
+
+  <div class="section-title">Iconography & Visual Language</div>
+  <div class="icon-demo">
+    <div class="icon-item"><i class="ti ti-plant-2" aria-hidden="true"></i><span>plant-2</span></div>
+    <div class="icon-item"><i class="ti ti-sun" aria-hidden="true"></i><span>sun</span></div>
+    <div class="icon-item"><i class="ti ti-arch" aria-hidden="true"></i><span>arch</span></div>
+    <div class="icon-item"><i class="ti ti-leaf" aria-hidden="true"></i><span>leaf</span></div>
+    <div class="icon-item"><i class="ti ti-shopping-bag" aria-hidden="true"></i><span>shopping-bag</span></div>
+    <div class="icon-item"><i class="ti ti-star" aria-hidden="true"></i><span>star</span></div>
+    <div class="icon-item"><i class="ti ti-heart" aria-hidden="true"></i><span>heart</span></div>
+    <div class="icon-item"><i class="ti ti-arrow-right" aria-hidden="true"></i><span>arrow-right</span></div>
+  </div>
+  <div style="margin-top:12px; padding: 0.75rem 1rem; background:#F7F3EE; border: 0.5px solid #D9CFC3; border-radius: 8px; font-size: 11px; color: var(--color-text-secondary); line-height: 1.8;">
+    Stroke-only icons (outline style) at 20–22px · Line weight matches body text<br>
+    Use Agave (#4A8A72) for accent icons · Use Bark (#6B4E2A) for interactive icons<br>
+    Avoid filled icon variants — keep the handcrafted, light aesthetic
+  </div>
+
+</div>
