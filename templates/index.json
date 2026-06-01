@@ -1,20 +1,49 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
-      "settings": {}
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "subheading": "New arrivals",
+        "heading": "Handcrafted with time",
+        "text": "A sanctuary of texture and light, where aged stone meets natural linen.",
+        "button_label": "Shop the collection",
+        "button_style": "primary",
+        "overlay_opacity": 35,
+        "min_height": 560
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "subheading": "Curated for you",
+        "heading": "Mediterranean collection",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_vendor": true,
+        "show_badges": true,
+        "show_view_all": true
+      }
+    },
+    "editorial": {
+      "type": "editorial",
+      "settings": {
+        "subheading": "Our story",
+        "heading": "Rooted in the Mediterranean",
+        "text": "<p>A sanctuary of texture and light, where aged stone meets natural linen. Each piece is shaped by hand, honoring slow craft and the warmth of southern shores.</p>",
+        "button_label": "Discover more",
+        "image_position": "left"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "subheading": "Stay connected",
+        "heading": "Join our circle",
+        "text": "Receive stories of craft, seasonal arrivals, and quiet inspiration from the Mediterranean.",
+        "button_label": "Subscribe"
+      }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["hero", "featured", "editorial", "newsletter"]
 }

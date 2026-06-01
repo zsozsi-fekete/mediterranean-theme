@@ -1,0 +1,75 @@
+{% if section.settings.text != blank %}
+  <div
+    class="announcement-bar full-width"
+    style="--announcement-bg: {{ section.settings.background_color }};"
+    {{ section.shopify_attributes }}
+  >
+    <div class="announcement-bar__inner">
+      {% if section.settings.link != blank %}
+        <a href="{{ section.settings.link }}" class="announcement-bar__text">
+          {{ section.settings.text }}
+        </a>
+      {% else %}
+        <p class="announcement-bar__text">{{ section.settings.text }}</p>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .announcement-bar {
+    background: var(--announcement-bg, var(--color-stone-light));
+    border-bottom: 0.5px solid var(--color-border);
+    text-align: center;
+    padding: var(--space-sm) var(--page-margin);
+  }
+
+  .announcement-bar__inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+  }
+
+  .announcement-bar__text {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    margin: 0;
+  }
+
+  .announcement-bar a.announcement-bar__text:hover {
+    color: var(--color-bark);
+    opacity: 1;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.announcement_bar.name",
+  "class": "announcement-bar-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "Free delivery over €80 · Handmade in Puglia"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.link"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:labels.background",
+      "default": "#EDE5D8"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.announcement_bar.name"
+    }
+  ]
+}
+{% endschema %}

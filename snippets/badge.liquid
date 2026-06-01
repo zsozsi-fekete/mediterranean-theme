@@ -1,0 +1,47 @@
+{% doc %}
+  Renders a product or status badge.
+
+  @param {string} label - Badge text
+  @param {string} [variant] - 'default', 'teal', 'sale', or 'limited'
+
+  @example
+  {% render 'badge', label: 'New' %}
+  {% render 'badge', label: 'Sale', variant: 'sale' %}
+{% enddoc %}
+
+{% liquid
+  assign badge_variant = variant | default: 'default'
+%}
+
+<span class="badge badge--{{ badge_variant }}">
+  {{ label }}
+</span>
+
+{% stylesheet %}
+  .badge {
+    display: inline-block;
+    background: var(--color-badge-bg);
+    color: var(--color-bark);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: var(--radius-badge);
+    line-height: 1.4;
+  }
+
+  .badge--teal {
+    background: var(--color-badge-teal-bg);
+    color: var(--color-badge-teal-text);
+  }
+
+  .badge--sale {
+    background: var(--color-urgent);
+    color: #fff3ec;
+  }
+
+  .badge--limited {
+    background: #f0e8da;
+    color: var(--color-bark);
+  }
+{% endstylesheet %}

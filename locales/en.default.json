@@ -15,20 +15,38 @@
   },
   "cart": {
     "checkout": "Checkout",
+    "continue_shopping": "Continue shopping",
+    "empty": "Your cart is empty.",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
     "title": "Cart",
-    "update": "Update",
-    "remove": "Remove"
+    "update": "Update"
+  },
+  "collections": {
+    "title": "Collections",
+    "empty": "No products in this collection yet."
   },
   "customers": {
     "login": {
       "email": "Email",
       "password": "Password",
       "submit": "Sign in",
-      "title": "Login"
+      "title": "Account"
     }
   },
-  "collections": {
-    "title": "Collections"
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "main_navigation": "Main navigation",
+      "mobile_navigation": "Mobile navigation",
+      "footer_navigation": "Footer navigation",
+      "menu_toggle": "Open menu",
+      "close": "Close"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "page": "Page {{ page }} of {{ pages }}"
+    }
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -42,11 +60,44 @@
     "password": "Password",
     "enter": "Enter"
   },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "quantity": "Quantity",
+    "variant": "Variant",
+    "badge": {
+      "new": "New",
+      "sale": "Sale"
+    }
+  },
   "search": {
     "title": "Search",
-    "placeholder": "Search articles, pages, or products",
+    "placeholder": "Search the collection…",
     "submit": "Search",
     "no_results_html": "No results found for {{ terms }}",
     "results_for_html": "{{ count }} results found for {{ terms }}"
+  },
+  "sections": {
+    "announcement_bar": {
+      "name": "Announcement bar"
+    },
+    "hero": {
+      "name": "Hero"
+    },
+    "featured_collection": {
+      "name": "Featured collection",
+      "view_all": "View all",
+      "no_collection": "Select a collection in the theme editor.",
+      "placeholder_title": "Sample product"
+    },
+    "editorial": {
+      "name": "Editorial"
+    },
+    "newsletter": {
+      "name": "Newsletter",
+      "email_label": "Email address",
+      "email_placeholder": "your@email.com",
+      "success": "Thank you for subscribing."
+    }
   }
 }

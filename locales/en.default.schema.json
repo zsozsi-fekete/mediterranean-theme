@@ -36,19 +36,56 @@
   "labels": {
     "alignment": "Alignment",
     "background": "Background",
+    "background_image": "Background image",
+    "body_font": "Body font",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "button_style": "Button style",
+    "collection": "Collection",
+    "columns_desktop": "Columns on desktop",
+    "columns_mobile": "Columns on mobile",
+    "color_agave": "Agave",
+    "color_bark": "Bark",
+    "color_citrus": "Citrus",
+    "color_clay": "Clay",
+    "color_deep_earth": "Deep earth",
+    "color_linen": "Linen",
+    "color_sand": "Sand",
+    "color_stone_light": "Stone light",
+    "color_stone_mid": "Stone mid",
+    "color_terra": "Terra",
     "foreground": "Foreground",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
+    "heading": "Heading",
+    "heading_font": "Heading font",
+    "image": "Image",
+    "image_position": "Image position",
     "input_corner_radius": "Input corner radius",
     "layout_direction": "Layout direction",
+    "link": "Link",
+    "logo": "Logo",
     "menu": "Menu",
     "customer_account_menu": "Customer account menu",
+    "min_height": "Minimum height",
+    "overlay_opacity": "Image overlay opacity",
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
+    "palette_accents": "Accent colors",
+    "palette_neutrals": "Neutral colors",
+    "products_per_page": "Products per page",
+    "products_to_show": "Products to show",
+    "section_padding": "Section padding",
+    "show_badges": "Show badges",
     "show_payment_icons": "Show payment icons",
-    "text_style": "Text style",
-    "text": "Text"
+    "show_social": "Show social icons",
+    "show_vendor": "Show vendor",
+    "show_view_all": "Show view all link",
+    "subheading": "Subheading",
+    "tagline": "Tagline",
+    "text": "Text",
+    "text_style": "Text style"
   },
   "options": {
     "alignment": {
@@ -56,12 +93,17 @@
       "center": "Center",
       "right": "Right"
     },
+    "button_style": {
+      "primary": "Primary",
+      "outline": "Outline"
+    },
     "direction": {
       "horizontal": "Horizontal",
       "vertical": "Vertical"
     },
     "page_width": {
       "narrow": "Narrow",
+      "standard": "Standard (1280px)",
       "wide": "Wide"
     },
     "size": {
@@ -72,6 +114,23 @@
       "title": "Title",
       "subtitle": "Subtitle",
       "normal": "Normal text"
+    }
+  },
+  "sections": {
+    "announcement_bar": {
+      "name": "Announcement bar"
     },
+    "hero": {
+      "name": "Hero"
+    },
+    "featured_collection": {
+      "name": "Featured collection"
+    },
+    "editorial": {
+      "name": "Editorial"
+    },
+    "newsletter": {
+      "name": "Newsletter"
+    }
   }
 }

@@ -1,49 +1,185 @@
 {% comment %}
-  This section is used in the product template to render product page with
-  media, content, and add-to-cart form.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/product
+  Product page — Mediterranean Rustic layout
 {% endcomment %}
 
-<div class="product-images">
-  {% for image in product.images %}
-    {% render 'image', class: 'product-image', image: image %}
-  {% endfor %}
-</div>
-
-<div class="product-info">
-  <h1>{{ product.title }}</h1>
-  <p>{{ product.price | money }}</p>
-  <p>{{ product.description }}</p>
-</div>
-
-<div class="product-form">
-  {% form 'product', product %}
-    {% assign current_variant = product.selected_or_first_available_variant %}
-
-    <select name="id">
-      {% for variant in product.variants %}
-        <option
-          value="{{ variant.id }}"
-          {% if variant == current_variant %}
-            selected="selected"
-          {% endif %}
-        >
-          {{ variant.title }} - {{ variant.price | money }}
-        </option>
+<div class="product-page">
+  <div class="product-page__gallery">
+    {% if product.media.size > 0 %}
+      {% for media in product.media %}
+        {% if media.media_type == 'image' %}
+          <div class="product-page__media">
+            {{
+              media
+              | image_url: width: 1200
+              | image_tag:
+                loading: 'lazy',
+                class: 'product-page__image',
+                widths: '400, 600, 800, 1000, 1200',
+                sizes: '(min-width: 990px) 50vw, 100vw',
+                alt: media.alt
+              | default: product.title
+            }}
+          </div>
+        {% endif %}
       {% endfor %}
-    </select>
+    {% else %}
+      <div class="product-page__placeholder">
+        {{ 'product-1' | placeholder_svg_tag }}
+      </div>
+    {% endif %}
+  </div>
 
-    <input type="text" name="quantity" min="1" value="1">
+  <div class="product-page__info">
+    {% if product.vendor != blank %}
+      <p class="t-subheading">{{ product.vendor }}</p>
+    {% endif %}
 
-    <input type="submit" value="Add to cart">
-    {{ form | payment_button }}
-  {% endform %}
+    <h1 class="product-page__title t-display">{{ product.title }}</h1>
+
+    <p class="product-page__price t-price">
+      {% if product.compare_at_price > product.price %}
+        <s class="product-page__compare">{{ product.compare_at_price | money }}</s>
+        {% assign sale_label = 'products.badge.sale' | t %}
+        {% render 'badge', label: sale_label, variant: 'sale' %}
+      {% endif %}
+      {{ product.price | money }}
+    </p>
+
+    {% if product.description != blank %}
+      <div class="product-page__description t-body">
+        {{ product.description }}
+      </div>
+    {% endif %}
+
+    <div class="product-page__form">
+    {% form 'product', product, class: 'product-form' %}
+      {% assign current_variant = product.selected_or_first_available_variant %}
+
+      {% if product.variants.size > 1 %}
+        <label class="t-caption" for="variant-select-{{ section.id }}">
+          {{ 'products.variant' | t }}
+        </label>
+        <select id="variant-select-{{ section.id }}" name="id" class="field-input product-form__select">
+          {% for variant in product.variants %}
+            <option
+              value="{{ variant.id }}"
+              {% if variant == current_variant %}
+                selected
+              {% endif %}
+              {% unless variant.available %}
+                disabled
+              {% endunless %}
+            >
+              {{ variant.title }} — {{ variant.price | money }}
+            </option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+      {% endif %}
+
+      <label class="visually-hidden" for="quantity-{{ section.id }}">{{ 'products.quantity' | t }}</label>
+      <input
+        id="quantity-{{ section.id }}"
+        class="field-input product-form__quantity"
+        type="number"
+        name="quantity"
+        min="1"
+        value="1"
+      >
+
+      <button
+        type="submit"
+        class="btn btn--primary btn--full"
+        {% unless current_variant.available %}
+          disabled
+        {% endunless %}
+      >
+        {% if current_variant.available %}
+          {{ 'products.add_to_cart' | t }}
+        {% else %}
+          {{ 'products.sold_out' | t }}
+        {% endif %}
+      </button>
+
+      {{ form | payment_button }}
+    {% endform %}
+    </div>
+  </div>
 </div>
+
+{% stylesheet %}
+  .product-page {
+    display: grid;
+    gap: var(--space-3xl);
+    padding-block: var(--section-padding);
+  }
+
+  @media (min-width: 990px) {
+    .product-page {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .product-page__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .product-page__image {
+    width: 100%;
+    border-radius: var(--radius-card);
+    object-fit: cover;
+  }
+
+  .product-page__placeholder {
+    background: var(--color-stone-mid);
+    border-radius: var(--radius-card);
+    aspect-ratio: 4 / 5;
+  }
+
+  .product-page__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .product-page__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .product-page__price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    font-size: 1.5rem;
+  }
+
+  .product-page__compare {
+    color: var(--color-text-tertiary);
+    font-size: 0.85em;
+  }
+
+  .product-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+  }
+
+  .product-form__quantity {
+    max-width: 6rem;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.product",
+  "tag": "section",
+  "class": "product-section",
   "settings": [],
   "disabled_on": {
     "groups": ["header", "footer"]

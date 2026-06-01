@@ -1,47 +1,142 @@
 {% comment %}
-  This section is used in the collection template to render collection page
-  listing all products within a collection.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
+  Collection page with Mediterranean Rustic product grid
 {% endcomment %}
 
-<h1>{{ collection.title }}</h1>
+<div class="collection-page">
+  <header class="collection-page__header">
+    <h1 class="t-display">{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <div class="collection-page__description t-body">{{ collection.description }}</div>
+    {% endif %}
+  </header>
 
-<div class="collection-products">
-  {% paginate collection.products by 20 %}
-    {% for product in collection.products %}
-      <div class="collection-product">
-        {% if product.featured_image %}
-          {% render 'image',
-            class: 'collection-product__image',
-            image: product.featured_image,
-            url: product.url,
-            width: 400,
-            height: 400,
-            crop: 'center'
-          %}
-        {% endif %}
-        <div class="collection-product__content">
-          <p>{{ product.title | escape | link_to: product.url }}</p>
-          <p>{{ product.price | money }}</p>
-        </div>
-      </div>
-    {% endfor %}
+  <div class="collection-page__products">
+    {% paginate collection.products by section.settings.products_per_page %}
+      <ul
+        class="collection-page__grid"
+        style="--grid-columns: {{ section.settings.columns_desktop }}; --grid-columns-mobile: {{ section.settings.columns_mobile }};"
+        role="list"
+      >
+        {% for product in collection.products %}
+          <li>
+            {% render 'product-card',
+              product: product,
+              show_vendor: section.settings.show_vendor,
+              show_badge: section.settings.show_badges
+            %}
+          </li>
+        {% else %}
+          <li class="collection-page__empty t-body">
+            {{ 'collections.empty' | t }}
+          </li>
+        {% endfor %}
+      </ul>
 
-    {{ paginate | default_pagination }}
-  {% endpaginate %}
+      {% if paginate.pages > 1 %}
+        <nav class="collection-page__pagination" aria-label="{{ 'general.pagination.label' | t }}">
+          {{ paginate | default_pagination }}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  </div>
 </div>
 
 {% stylesheet %}
-  .collection-products {
+  .collection-page {
+    padding-block: var(--section-padding);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+  }
+
+  .collection-page__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-width: 40rem;
+  }
+
+  .collection-page__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+    grid-template-columns: repeat(var(--grid-columns-mobile, 2), 1fr);
+    gap: var(--space-lg);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (min-width: 750px) {
+    .collection-page__grid {
+      grid-template-columns: repeat(var(--grid-columns, 3), 1fr);
+    }
+  }
+
+  .collection-page__empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: var(--space-3xl);
+  }
+
+  .collection-page__pagination {
+    margin-top: var(--space-2xl);
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+  }
+
+  .collection-page__pagination a {
+    color: var(--color-bark);
+    margin: 0 var(--space-sm);
   }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.collection",
-  "settings": []
+  "tag": "section",
+  "class": "collection-section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "label": "t:labels.products_per_page",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "t:labels.columns_desktop",
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:labels.columns_mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:labels.show_vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "t:labels.show_badges",
+      "default": true
+    }
+  ]
 }
 {% endschema %}

@@ -1,0 +1,42 @@
+{% doc %}
+  Renders a styled button or link styled as a button.
+
+  @param {string} label - Button text
+  @param {string} [url] - Optional URL; renders as anchor when set
+  @param {string} [style] - 'primary' or 'outline' (default: primary)
+  @param {boolean} [full_width] - Full width button
+  @param {string} [type] - Button type attribute (default: button)
+  @param {string} [name] - Button name attribute
+  @param {string} [class] - Additional CSS classes
+
+  @example
+  {% render 'button', label: 'Add to cart', style: 'primary' %}
+  {% render 'button', label: 'View details', url: collection.url, style: 'outline' %}
+{% enddoc %}
+
+{% liquid
+  assign button_style = style | default: 'primary'
+  assign button_class = 'btn btn--' | append: button_style
+  if full_width
+    assign button_class = button_class | append: ' btn--full'
+  endif
+  if class != blank
+    assign button_class = button_class | append: ' ' | append: class
+  endif
+%}
+
+{% if url %}
+  <a href="{{ url }}" class="{{ button_class }}">
+    {{ label }}
+  </a>
+{% else %}
+  <button
+    type="{{ type | default: 'button' }}"
+    class="{{ button_class }}"
+    {% if name %}
+      name="{{ name }}"
+    {% endif %}
+  >
+    {{ label }}
+  </button>
+{% endif %}

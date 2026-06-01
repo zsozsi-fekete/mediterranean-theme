@@ -1,37 +1,129 @@
 {% comment %}
-  This section is used in the cart template to render /cart page with an
-  overview of the items in customer's cart.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
+  Cart page — Mediterranean Rustic
 {% endcomment %}
 
-<h1>{{ 'cart.title' | t }}</h1>
+<div class="cart-page">
+  <h1 class="t-display">{{ 'cart.title' | t }}</h1>
 
-<form action="{{ routes.cart_url }}" method="post">
-  <table>
-    {% for item in cart.items %}
-      <tr>
-        <td>
-          {% render 'image', image: item.image, url: item.url %}
-        </td>
-        <td>
-          <p>{{ item.product.title }}</p>
-          {{ 'cart.remove' | t | link_to: item.url_to_remove }}
-        </td>
-        <td>
-          <input type="text" name="updates[]" value="{{ item.quantity }}">
-          <input type="submit" value="{{ 'cart.update' | t }}">
-        </td>
-      </tr>
-    {% endfor %}
-  </table>
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+      <ul class="cart-form__items" role="list">
+        {% for item in cart.items %}
+          <li class="cart-item">
+            <a href="{{ item.url }}" class="cart-item__media">
+              {% if item.image %}
+                {{ item.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: item.title }}
+              {% endif %}
+            </a>
+            <div class="cart-item__details">
+              <a href="{{ item.url }}" class="cart-item__title t-heading">{{ item.product.title }}</a>
+              {% unless item.product.has_only_default_variant %}
+                <p class="t-caption">{{ item.variant.title }}</p>
+              {% endunless %}
+              <p class="cart-item__price t-price">{{ item.final_line_price | money }}</p>
+              <a href="{{ item.url_to_remove }}" class="cart-item__remove t-caption">
+                {{ 'cart.remove' | t }}
+              </a>
+            </div>
+            <div class="cart-item__quantity">
+              <label class="visually-hidden" for="quantity-{{ item.index }}">{{ 'products.quantity' | t }}</label>
+              <input
+                id="quantity-{{ item.index }}"
+                class="field-input"
+                type="number"
+                name="updates[]"
+                value="{{ item.quantity }}"
+                min="0"
+              >
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
 
-  <input type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
-</form>
+      <div class="cart-form__footer">
+        <p class="cart-form__total t-price">
+          {{ 'cart.subtotal' | t }}: {{ cart.total_price | money }}
+        </p>
+        <div class="cart-form__actions">
+          <button type="submit" class="btn btn--outline" name="update">
+            {{ 'cart.update' | t }}
+          </button>
+          <button type="submit" name="checkout" class="btn btn--primary">
+            {{ 'cart.checkout' | t }}
+          </button>
+        </div>
+      </div>
+    </form>
+  {% else %}
+    <p class="t-body">{{ 'cart.empty' | t }}</p>
+    {% assign continue_label = 'cart.continue_shopping' | t %}
+    {% render 'button', label: continue_label, url: routes.all_products_collection_url, style: 'outline' %}
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .cart-page {
+    padding-block: var(--section-padding);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+  }
+
+  .cart-form__items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .cart-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: var(--space-md);
+    padding-bottom: var(--space-lg);
+    border-bottom: 0.5px solid var(--color-border);
+    align-items: start;
+  }
+
+  .cart-item__media img {
+    border-radius: var(--radius-badge);
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+  }
+
+  .cart-item__title {
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  .cart-item__remove {
+    display: inline-block;
+    margin-top: var(--space-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  .cart-form__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    align-items: flex-end;
+  }
+
+  .cart-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.cart",
+  "tag": "section",
+  "class": "cart-section",
   "settings": []
 }
 {% endschema %}

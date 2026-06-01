@@ -1,0 +1,150 @@
+<section class="newsletter" {{ section.shopify_attributes }}>
+  <div class="newsletter__wrap full-width">
+  <div class="newsletter__inner">
+    <div class="newsletter__content">
+      {% if section.settings.subheading != blank %}
+        <p class="t-subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h2 class="t-heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.text != blank %}
+        <p class="t-body newsletter__text">{{ section.settings.text }}</p>
+      {% endif %}
+    </div>
+
+    {% form 'customer', class: 'newsletter__form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+
+      <div class="newsletter__fields">
+        <label class="visually-hidden" for="newsletter-email-{{ section.id }}">
+          {{ 'sections.newsletter.email_label' | t }}
+        </label>
+        <input
+          id="newsletter-email-{{ section.id }}"
+          class="field-input"
+          type="email"
+          name="contact[email]"
+          value="{{ form.email }}"
+          placeholder="{{ 'sections.newsletter.email_placeholder' | t }}"
+          required
+          autocomplete="email"
+        >
+        {% render 'button', label: section.settings.button_label, type: 'submit', style: 'primary' %}
+      </div>
+
+      {% if form.posted_successfully? %}
+        <p class="newsletter__message newsletter__message--success t-caption" role="status">
+          {{ 'sections.newsletter.success' | t }}
+        </p>
+      {% endif %}
+
+      {% if form.errors %}
+        <p class="newsletter__message newsletter__message--error t-caption" role="alert">
+          {{ form.errors | default_errors }}
+        </p>
+      {% endif %}
+    {% endform %}
+  </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .newsletter__wrap {
+    background: var(--color-surface-tinted);
+    border-top: 0.5px solid var(--color-border);
+    border-bottom: 0.5px solid var(--color-border);
+    padding-block: var(--section-padding);
+    display: grid;
+    grid-template-columns: var(--content-grid);
+  }
+
+  .newsletter__inner {
+    grid-column: 2;
+    display: grid;
+    gap: var(--space-2xl);
+    max-width: 40rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .newsletter__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .newsletter__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  @media (min-width: 550px) {
+    .newsletter__fields {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .newsletter__fields .field-input {
+      flex: 1;
+    }
+
+    .newsletter__fields .btn {
+      flex-shrink: 0;
+    }
+  }
+
+  .newsletter__message {
+    margin-top: var(--space-sm);
+  }
+
+  .newsletter__message--success {
+    color: var(--color-accent);
+  }
+
+  .newsletter__message--error {
+    color: var(--color-urgent);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.newsletter.name",
+  "tag": "section",
+  "class": "newsletter-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "default": "Stay connected"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Join our circle"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "Receive stories of craft, seasonal arrivals, and quiet inspiration from the Mediterranean."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label",
+      "default": "Subscribe"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.newsletter.name"
+    }
+  ]
+}
+{% endschema %}

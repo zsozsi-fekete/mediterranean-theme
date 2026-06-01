@@ -1,46 +1,146 @@
-<footer>
-  <div class="footer__copyright">
-    &copy;
-    {{ 'now' | date: '%Y' }}
-    {{ shop.name | link_to: routes.root_url }}, {{ powered_by_link }}
-  </div>
+<footer class="site-footer" {{ section.shopify_attributes }}>
+  <div class="site-footer__wrap full-width">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a href="{{ routes.root_url }}" class="site-footer__title t-heading">{{ shop.name }}</a>
+      {% if section.settings.tagline != blank %}
+        <p class="site-footer__tagline t-caption">{{ section.settings.tagline }}</p>
+      {% endif %}
+    </div>
 
-  <div class="footer__links">
-    {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
-  </div>
-
-  <div class="footer__payment">
-    {% if section.settings.show_payment_icons %}
-      {% for type in shop.enabled_payment_types %}
-        {{ type | payment_type_svg_tag }}
-      {% endfor %}
+    {% if section.settings.menu.links.size > 0 %}
+      <nav class="site-footer__nav" aria-label="{{ 'general.accessibility.footer_navigation' | t }}">
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}" class="site-footer__link t-caption">{{ link.title }}</a>
+        {% endfor %}
+      </nav>
     {% endif %}
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copyright t-caption">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}
+      </p>
+
+      {% if section.settings.show_payment_icons %}
+        <div class="site-footer__payment">
+          {% for type in shop.enabled_payment_types %}
+            {{ type | payment_type_svg_tag: class: 'site-footer__payment-icon' }}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
   </div>
 </footer>
 
 {% stylesheet %}
-  footer {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 2rem;
+  .site-footer__wrap {
+    background: var(--color-deep-earth);
+    color: var(--color-linen);
+    padding-block: var(--space-3xl);
+    display: grid;
+    grid-template-columns: var(--content-grid);
   }
-  footer a {
+
+  .site-footer {
+    margin-top: auto;
+  }
+
+  .site-footer__inner {
+    grid-column: 2;
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  @media (min-width: 750px) {
+    .site-footer__inner {
+      grid-template-columns: 1fr 1fr auto;
+      align-items: start;
+    }
+
+    .site-footer__bottom {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .site-footer__title {
+    color: var(--color-linen);
     text-decoration: none;
-    color: var(--color-foreground);
+    font-size: 1.35rem;
   }
-  footer .footer__links,
-  footer .footer__payment {
+
+  .site-footer__tagline {
+    margin-top: var(--space-sm);
+    color: var(--color-sand);
+  }
+
+  .site-footer__nav {
     display: flex;
-    gap: 1rem;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .site-footer__link {
+    text-decoration: none;
+    color: var(--color-stone-mid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .site-footer__link:hover {
+    color: var(--color-linen);
+    opacity: 1;
+  }
+
+  .site-footer__icons {
+    display: flex;
+    gap: var(--space-md);
+  }
+
+  .site-footer__icon {
+    color: var(--color-agave);
+    font-size: var(--icon-size);
+    text-decoration: none;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+    padding-top: var(--space-lg);
+    border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .site-footer__copyright {
+    color: var(--color-sand);
+  }
+
+  .site-footer__payment {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .site-footer__payment-icon {
+    height: 1.5rem;
+    width: auto;
+    filter: brightness(0) invert(0.85);
   }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.footer",
+  "class": "footer-section",
   "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "t:labels.tagline",
+      "default": "Handcrafted with time · Mediterranean living"
+    },
     {
       "type": "link_list",
       "id": "menu",

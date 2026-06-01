@@ -1,12 +1,19 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
-  "current": {}
+  "current": {
+    "type_heading_font": "cormorant_garamond_n3",
+    "type_body_font": "assistant_n4",
+    "max_page_width": "1280px",
+    "min_page_margin": 24,
+    "section_padding": 80,
+    "color_linen": "#F7F3EE",
+    "color_stone_light": "#EDE5D8",
+    "color_stone_mid": "#D9CFC3",
+    "color_sand": "#C4A882",
+    "color_clay": "#A08060",
+    "color_bark": "#6B4E2A",
+    "color_deep_earth": "#3B3228",
+    "color_agave": "#4A8A72",
+    "color_citrus": "#C4B86A",
+    "color_terra": "#E8782A"
+  }
 }

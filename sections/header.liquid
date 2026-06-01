@@ -1,76 +1,227 @@
-<header>
-  <h2 class="header__title">
-    {{ shop.name | link_to: routes.root_url }}
-  </h2>
+<header class="site-header" {{ section.shopify_attributes }}>
+  <div class="site-header__inner">
+    <div class="site-header__brand">
+      {% if section.settings.logo %}
+        <a href="{{ routes.root_url }}" class="site-header__logo-link">
+          {{
+            section.settings.logo
+            | image_url: width: 200
+            | image_tag: class: 'site-header__logo', alt: shop.name, widths: '100, 150, 200'
+          }}
+        </a>
+      {% else %}
+        <a href="{{ routes.root_url }}" class="site-header__title t-heading">
+          {{ shop.name }}
+        </a>
+      {% endif %}
+    </div>
 
-  <div class="header__menu">
-    {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
-  </div>
+    <nav class="site-header__nav" aria-label="{{ 'general.accessibility.main_navigation' | t }}">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}" class="site-header__link t-caption">
+          {{ link.title }}
+        </a>
+      {% endfor %}
+    </nav>
 
-  <div class="header__icons">
-    {% if shop.customer_accounts_enabled %}
-      <shopify-account menu="{{ section.settings.customer_account_menu }}">
-        {{ 'icon-account.svg' | inline_asset_content }}
-      </shopify-account>
-    {% endif %}
+    <div class="site-header__icons">
+      <a href="{{ routes.search_url }}" class="site-header__icon" aria-label="{{ 'search.title' | t }}">
+        <i class="ti ti-search" aria-hidden="true"></i>
+      </a>
 
-    <a href="{{ routes.cart_url }}">
-      {% if cart.item_count > 0 %}
-        <sup>{{ cart.item_count }}</sup>
+      {% if shop.customer_accounts_enabled %}
+        <a href="{{ routes.account_url }}" class="site-header__icon" aria-label="{{ 'customers.login.title' | t }}">
+          <i class="ti ti-user" aria-hidden="true"></i>
+        </a>
       {% endif %}
 
-      {{ 'icon-cart.svg' | inline_asset_content }}
-    </a>
+      <a href="{{ routes.cart_url }}" class="site-header__icon site-header__cart" aria-label="{{ 'cart.title' | t }}">
+        <i class="ti ti-shopping-bag" aria-hidden="true"></i>
+        {% if cart.item_count > 0 %}
+          <span class="site-header__cart-count">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+
+      <button
+        type="button"
+        class="site-header__menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu-{{ section.id }}"
+        aria-label="{{ 'general.accessibility.menu_toggle' | t }}"
+      >
+        <i class="ti ti-menu-2" aria-hidden="true"></i>
+      </button>
+    </div>
   </div>
+
+  <nav
+    id="mobile-menu-{{ section.id }}"
+    class="site-header__mobile-nav"
+    aria-label="{{ 'general.accessibility.mobile_navigation' | t }}"
+    hidden
+  >
+    {% for link in section.settings.menu.links %}
+      <a href="{{ link.url }}" class="site-header__mobile-link">{{ link.title }}</a>
+    {% endfor %}
+  </nav>
 </header>
 
 {% stylesheet %}
-  header {
-    height: 5rem;
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--color-background);
+    border-bottom: 0.5px solid var(--color-border);
+  }
+
+  .site-header__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: var(--space-lg);
+    padding-block: var(--space-md);
+    min-height: 4.5rem;
   }
-  header a {
-    position: relative;
+
+  .site-header__title {
     text-decoration: none;
-    color: var(--color-foreground);
+    font-size: 1.35rem;
+    white-space: nowrap;
+  }
+
+  .site-header__logo {
+    max-height: 2.5rem;
+    width: auto;
+  }
+
+  .site-header__nav {
+    display: none;
+    gap: var(--space-lg);
+    flex: 1;
+    justify-content: center;
+  }
+
+  @media (min-width: 990px) {
+    .site-header__nav {
+      display: flex;
+    }
+
+    .site-header__menu-toggle {
+      display: none;
+    }
+  }
+
+  .site-header__link {
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    transition: color var(--transition-default);
+  }
+
+  .site-header__link:hover {
+    color: var(--color-bark);
+    opacity: 1;
+  }
+
+  .site-header__icons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .site-header__icon {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: var(--color-bark);
+    text-decoration: none;
+    font-size: var(--icon-size);
   }
-  header a sup {
+
+  .site-header__icon:hover {
+    color: var(--color-accent);
+    opacity: 1;
+  }
+
+  .site-header__cart-count {
     position: absolute;
-    left: 100%;
-    overflow: hidden;
-    max-width: var(--page-margin);
+    top: -6px;
+    right: -8px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 9px;
+    line-height: 16px;
+    text-align: center;
+    background: var(--color-cta);
+    color: var(--color-cta-text);
+    border-radius: var(--radius-pill);
+    letter-spacing: 0;
   }
-  header svg {
-    width: 2rem;
-  }
-  header .header__menu,
-  header .header__icons {
+
+  .site-header__menu-toggle {
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--color-bark);
+    font-size: var(--icon-size);
+    cursor: pointer;
+    padding: var(--space-xs);
+  }
+
+  .site-header__mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding-bottom: var(--space-md);
+    border-top: 0.5px solid var(--color-border);
+  }
+
+  .site-header__mobile-nav[hidden] {
+    display: none;
+  }
+
+  .site-header__mobile-link {
+    padding: var(--space-sm) 0;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
   }
 {% endstylesheet %}
+
+{% javascript %}
+  document.querySelectorAll('.site-header__menu-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const nav = toggle.closest('.site-header').querySelector('.site-header__mobile-nav');
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.hidden = expanded;
+    });
+  });
+{% endjavascript %}
 
 {% schema %}
 {
   "name": "t:general.header",
+  "class": "header-section",
   "settings": [
     {
-      "type": "link_list",
-      "id": "menu",
-      "label": "t:labels.menu"
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:labels.logo"
     },
     {
       "type": "link_list",
-      "id": "customer_account_menu",
-      "label": "t:labels.customer_account_menu",
-      "default": "customer-account-main-menu"
+      "id": "menu",
+      "label": "t:labels.menu",
+      "default": "main-menu"
     }
   ]
 }
